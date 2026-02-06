@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>PowerFit Gym</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">PowerFit</div>
+    <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#join">Join</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Transform Your Body</h1>
+        <p>Train harder. Become stronger. Stay unstoppable.</p>
+        <a href="#join">
+            <button>Join Today</button>
+        </a>
+    </div>
+</section>
+
+<!-- Programs -->
+<section class="programs" id="programs">
+    <h2>Our Programs</h2>
+    <div class="program-grid">
+        <div class="program-card">🏋️ Strength Training</div>
+        <div class="program-card">🤸 Cardio Fitness</div>
+        <div class="program-card">🧘 Yoga & Flexibility</div>
+        <div class="program-card">🥊 Boxing Workout</div>
+    </div>
+</section>
+
+<!-- Membership Plans -->
+<section class="plans" id="plans">
+    <h2>Membership Plans</h2>
+
+    <div class="plan-grid">
+        <div class="plan-card">
+            <h3>Basic</h3>
+            <p class="price">₹999 / Month</p>
+            <ul>
+                <li>Gym Access</li>
+                <li>Free Wi-Fi</li>
+                <li>Locker Facility</li>
+            </ul>
+        </div>
+
+        <div class="plan-card popular">
+            <h3>Premium</h3>
+            <p class="price">₹1999 / Month</p>
+            <ul>
+                <li>Personal Trainer</li>
+                <li>Diet Plan</li>
+                <li>Unlimited Classes</li>
+            </ul>
+        </div>
+
+        <div class="plan-card">
+            <h3>Elite</h3>
+            <p class="price">₹2999 / Month</p>
+            <ul>
+                <li>24/7 Access</li>
+                <li>Spa & Sauna</li>
+                <li>Priority Support</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Membership Form -->
+<section class="membership" id="join">
+    <h2>Join Our Gym</h2>
+
+    <!-- Optional Success Message -->
+    {% if success %}
+        <p style="color: lightgreen; margin-bottom: 15px;">
+            ✅ Registration successful! Our team will contact you soon.
+        </p>
+    {% endif %}
+
+    <form method="POST" class="membership-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <select name="plan" required>
+            <option value="">Select Plan</option>
+            <option>Basic</option>
+            <option>Premium</option>
+            <option>Elite</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Start Your Fitness Journey Today</h2>
+    <a href="#join">
+        <button>Get Membership</button>
+    </a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 PowerFit Gym. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

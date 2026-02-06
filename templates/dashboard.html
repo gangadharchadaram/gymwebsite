@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | PowerFit Gym</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-overlay">
+
+<div class="dashboard-card">
+
+    <div class="dashboard-header">
+        <h2>🏋️ PowerFit Dashboard</h2>
+        <div>
+            <a href="/export" class="logout-btn">Export Excel</a>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats">
+        <div class="stat-card">Total Members<br><b>{{ total }}</b></div>
+        <div class="stat-card">Basic<br><b>{{ basic }}</b></div>
+        <div class="stat-card">Premium<br><b>{{ premium }}</b></div>
+        <div class="stat-card">Elite<br><b>{{ elite }}</b></div>
+    </div>
+
+    <!-- Search -->
+    <form method="GET" class="search-bar">
+        <input name="search" placeholder="Search name, email, phone..." value="{{ search }}">
+        <button>Search</button>
+    </form>
+
+    <!-- Members Table -->
+    <div class="table-wrapper">
+        <table class="dashboard-table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Plan</th>
+                <th>Action</th>
+            </tr>
+
+            {% for m in members %}
+            <tr>
+                <td>{{ m[0] }}</td>
+                <td>{{ m[1] }}</td>
+                <td>{{ m[2] }}</td>
+                <td>{{ m[3] }}</td>
+                <td>{{ m[4] }}</td>
+                <td>
+                    <a href="/delete/{{ m[0] }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>
